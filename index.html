@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigitalBank Pro - Solutions CRM et Marketing Digital pour Banques</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1a202c;
+            background: #ffffff;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            color: #1a202c;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #4a5568;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 140px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            color: white;
+            padding: 18px 36px;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.4s both;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+            background: linear-gradient(135deg, #ee5a52 0%, #ff6b6b 100%);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background: #f7fafc;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1a202c;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #718096;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 3rem 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #1a202c;
+        }
+
+        .service-card p {
+            color: #4a5568;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card ul {
+            color: #4a5568;
+        }
+
+        .service-card ul li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .service-card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #48bb78;
+            font-weight: bold;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 100px 0;
+            background: white;
+            position: relative;
+        }
+
+        .benefits::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.02) 0%, rgba(118, 75, 162, 0.02) 100%);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .benefit-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .benefit-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-item h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 0.5rem;
+        }
+
+        .benefit-item p {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 100px 0;
+            background: #f7fafc;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 3rem 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+            text-align: center;
+            position: relative;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid #667eea;
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15);
+        }
+
+        .pricing-card.featured::before {
+            content: "RECOMMANDÉ";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 1.5rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 1.5rem 0;
+        }
+
+        .price-period {
+            font-size: 1rem;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            color: white;
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100%" height="100%" fill="url(%23dots)"/></svg>');
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            background: rgba(255,255,255,0.08);
+            padding: 3rem 2.5rem;
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #0d1117;
+            color: #8b949e;
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid #21262d;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        footer p:first-child {
+            color: #f0f6fc;
+            font-weight: 500;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 120px 0 60px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .services-grid,
+            .pricing-grid,
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .service-card,
+            .pricing-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .loading {
+            animation: pulse 2s infinite;
+        }
+    </style>
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">DigitalBank Pro</div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#tarifs">Tarifs</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="container">
+            <h1>Révolutionnez votre Prospection Bancaire</h1>
+            <p>Solutions CRM, automatisation et marketing digital spécialement conçues pour les institutions financières camerounaises</p>
+            <a href="#contact" class="cta-button">
+                <i class="fas fa-rocket"></i>
+                Demander une Démonstration
+            </a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Nos Solutions Intégrées</h2>
+            <p class="section-subtitle">Des outils puissants et automatisés pour transformer votre prospection bancaire</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Prospection Automatisée</h3>
+                    <p><strong>Scraping intelligent et éthique</strong> pour collecter des données prospects qualifiées depuis les annuaires, registres du commerce, LinkedIn et sites institutionnels.</p>
+                    <ul style="margin-top: 1rem; padding-left: 1rem;">
+                        <li>Base de données hautement segmentée</li>
+                        <li>Division par 4 du temps de prospection</li>
+                        <li>Augmentation du taux de conversion</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paper-plane"></i>
+                    </div>
+                    <h3>Automatisation Multicanale</h3>
+                    <p><strong>Séquences de communication personnalisées</strong> sur emails, LinkedIn et WhatsApp avec suivi automatisé et mesurable.</p>
+                    <ul style="margin-top: 1rem; padding-left: 1rem;">
+                        <li>Campagnes emails ciblées</li>
+                        <li>Messages professionnels automatisés</li>
+                        <li>Notifications internes équipes</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>CRM Bancaire Spécialisé</h3>
+                    <p><strong>Gestion complète de la relation client</strong> adaptée au contexte bancaire avec tableaux de bord et suivi temps réel.</p>
+                    <ul style="margin-top: 1rem; padding-left: 1rem;">
+                        <li>Centralisation données client</li>
+                        <li>Suivi parcours complet</li>
+                        <li>Vision performance commerciale</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title">Bénéfices Concrets</h2>
+            
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-number">60%</div>
+                    <h3>Gain de Temps</h3>
+                    <p>Réduction du temps consacré à la recherche de leads</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-number">4x</div>
+                    <h3>Efficacité</h3>
+                    <p>Amélioration du taux de conversion grâce au meilleur ciblage</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-number">100%</div>
+                    <h3>Automatisation</h3>
+                    <p>Des tâches manuelles répétitives automatisées</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-number">360°</div>
+                    <h3>Vision Client</h3>
+                    <p>Données centralisées pour une prise de décision éclairée</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="tarifs" class="pricing">
+        <div class="container">
+            <h2 class="section-title">Nos Tarifs</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: #666;">Solutions flexibles adaptées à vos besoins</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Scraping & Segmentation</h3>
+                    <div class="price">300 000 <span class="price-period">FCFA/mois</span></div>
+                    <ul style="text-align: left; margin: 2rem 0;">
+                        <li>✓ Base de données prospects qualifiées</li>
+                        <li>✓ Segmentation par secteur d'activité</li>
+                        <li>✓ Mise à jour mensuelle</li>
+                        <li>✓ Export formats multiples</li>
+                        <li>✓ Support technique inclus</li>
+                    </ul>
+                    <a href="#contact" class="cta-button" style="display: inline-flex; justify-content: center; margin-top: 1rem; width: 100%;">
+                        <i class="fas fa-arrow-right"></i>
+                        Choisir ce plan
+                    </a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <h3>Automatisation Complète</h3>
+                    <div class="price">250 000 <span class="price-period">FCFA/mois</span></div>
+                    <ul style="text-align: left; margin: 2rem 0;">
+                        <li>✓ Campagnes emails automatisées</li>
+                        <li>✓ Messages LinkedIn & WhatsApp</li>
+                        <li>✓ Séquences personnalisées</li>
+                        <li>✓ Rapports de performance</li>
+                        <li>✓ Optimisation continue</li>
+                    </ul>
+                    <a href="#contact" class="cta-button" style="display: inline-flex; justify-content: center; margin-top: 1rem; width: 100%;">
+                        <i class="fas fa-star"></i>
+                        Choisir ce plan
+                    </a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>CRM & Formation</h3>
+                    <div class="price">500 000 <span class="price-period">FCFA forfait</span></div>
+                    <ul style="text-align: left; margin: 2rem 0;">
+                        <li>✓ Implémentation CRM complet</li>
+                        <li>✓ Formation équipes (3 sessions)</li>
+                        <li>✓ Tableaux de bord personnalisés</li>
+                        <li>✓ Intégration systèmes existants</li>
+                        <li>✓ Support 6 mois inclus</li>
+                    </ul>
+                    <a href="#contact" class="cta-button" style="display: inline-flex; justify-content: center; margin-top: 1rem; width: 100%;">
+                        <i class="fas fa-check"></i>
+                        Choisir ce plan
+                    </a>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem; padding: 3rem; background: white; border-radius: 24px; box-shadow: 0 8px 30px rgba(0,0,0,0.1); border: 2px solid #667eea;">
+                <div style="display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                    <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white;">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3 style="color: #1a202c; margin: 0; font-size: 1.5rem; font-weight: 600;">Offre Spéciale Lancement</h3>
+                </div>
+                <p style="font-size: 1.1rem; color: #666;">Souscrivez aux 3 services et bénéficiez de <strong style="color: #ff6b6b;">15% de réduction</strong> sur le forfait total</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Contactez-Nous</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Prêt à transformer votre prospection bancaire ? Parlons de votre projet !</p>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3 style="margin-bottom: 2rem;">Informations de Contact</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <strong>Adresse</strong><br>
+                            Douala, Cameroun<br>
+                            Quartier Bonanjo, Rue des Banques
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <strong>Téléphone</strong><br>
+                            +237 6XX XXX XXX<br>
+                            +237 2XX XXX XXX
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <strong>Email</strong><br>
+                            contact@digitalbankpro.cm<br>
+                            commercial@digitalbankpro.cm
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div>
+                            <strong>Web & Réseaux</strong><br>
+                            www.digitalbankpro.cm<br>
+                            LinkedIn: /company/digitalbankpro
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-info">
+                    <h3 style="margin-bottom: 2rem;">Demande de Devis</h3>
+                    <form style="display: flex; flex-direction: column; gap: 1rem;">
+                        <input type="text" placeholder="Nom de votre banque" style="padding: 12px; border: none; border-radius: 8px; font-size: 1rem;">
+                        <input type="text" placeholder="Votre nom et prénom" style="padding: 12px; border: none; border-radius: 8px; font-size: 1rem;">
+                        <input type="email" placeholder="Email professionnel" style="padding: 12px; border: none; border-radius: 8px; font-size: 1rem;">
+                        <input type="tel" placeholder="Téléphone" style="padding: 12px; border: none; border-radius: 8px; font-size: 1rem;">
+                        <select style="padding: 12px; border: none; border-radius: 8px; font-size: 1rem;">
+                            <option>Service souhaité</option>
+                            <option>Scraping & Segmentation</option>
+                            <option>Automatisation Multicanale</option>
+                            <option>CRM & Formation</option>
+                            <option>Solution Complète</option>
+                        </select>
+                        <textarea placeholder="Décrivez vos besoins spécifiques..." rows="4" style="padding: 12px; border: none; border-radius: 8px; font-size: 1rem; resize: vertical;"></textarea>
+                        <button type="submit" class="cta-button" style="border: none; cursor: pointer; font-size: 1rem; width: 100%;">
+                            <i class="fas fa-paper-plane"></i>
+                            Envoyer la Demande
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem; padding: 3rem; background: rgba(255,255,255,0.1); border-radius: 24px; border: 1px solid rgba(255,255,255,0.2); position: relative; z-index: 2;">
+                <div style="display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                    <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white;">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 style="margin: 0; font-size: 1.4rem; font-weight: 600;">Consultation Gratuite</h3>
+                </div>
+                <p>Bénéficiez d'un audit gratuit de vos processus de prospection actuels</p>
+                <p style="margin-top: 0.5rem;"><strong>Durée :</strong> 45 minutes | <strong>Format :</strong> Visioconférence ou présentiel</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 DigitalBank Pro. Tous droits réservés.</p>. Tous droits réservés.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #999;">
+                Spécialiste en marketing digital, CRM et automatisation pour le secteur bancaire camerounais
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript pour les interactions -->
+    <script>
+        // Smooth scrolling pour les liens de navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observer les cartes de service et de tarification
+        document.querySelectorAll('.service-card, .pricing-card, .benefit-item').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Gestion du formulaire
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre demande ! Nous vous contacterons dans les 24h.');
+        });
+    </script>
+</body>
+</html>
